@@ -11,4 +11,11 @@ One-file
 2. Bash script (ICMP, TCP, UDP)
 3. HTML page (TCP)
 
+File | ICMP | TCP | UDP
+-----|------|-----|-----
+Windows CMD/BAT|YES
+PowerShell| YES| YES| YES
+Bash | YES| YES| YES
+HTML/js | NO| YES
+
 Encode and clear scripts
