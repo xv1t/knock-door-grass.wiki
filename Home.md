@@ -5,4 +5,10 @@ Make client kcnock scripts for
 4. Android
 5. RouterOS
 
+One-file
+1. Windows Bat/CMD (ICMP)
+2. PowerShell (ICMP, TCP, UDP)
+2. Bash script (ICMP, TCP, UDP)
+3. HTML page (TCP)
+
 Encode and clear scripts
