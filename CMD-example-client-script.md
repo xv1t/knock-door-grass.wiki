@@ -78,6 +78,11 @@ request-access my-knock-rules-1
 ```
 `my-knock-rules-1` - is a your configuration name!
 
+Or create desktop shortcat link with in 
+```
+C:\Windows\System32\cmd.exe /C d:\scripts\request-access.cmd my-knock-rules-1
+```
+
 # Option files
 ## _target.txt
 In the home dir, for example `my-knock-rules-1_target.txt`
