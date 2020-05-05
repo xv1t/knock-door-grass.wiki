@@ -1,3 +1,5 @@
+# Batch script `request-access.cmd`
+
 ```bat
 @echo off
 SetLocal EnableDelayedExpansion
@@ -68,5 +70,30 @@ echo Done
 ping 127.34.123.75 -n 2
 
 EndLocal
-
 ```
+# Configuratoin name
+Run script with one argument, for example, `my-knock-rules-1`
+```
+request-access my-knock-rules-1
+```
+`my-knock-rules-1` - is a your configuration name!
+
+# Option files
+## target hostname
+In the home dir, for example `my-knock-rules-1_target.txt`
+```
+myhost.example.com
+```
+## table
+Text file for example `my-knock-rules-1_table.txt`
+```
+I 876 2 1
+I 123 1 2
+I 765 1 0
+```
+Columns in ther file
+1. I - ICMP
+2. Number - ICMP packet size
+3. Packet count
+4. Pause in the seconds
+
