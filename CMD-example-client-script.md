@@ -79,12 +79,12 @@ request-access my-knock-rules-1
 `my-knock-rules-1` - is a your configuration name!
 
 # Option files
-## target hostname
+## _target.txt
 In the home dir, for example `my-knock-rules-1_target.txt`
 ```
 myhost.example.com
 ```
-## table
+## _table.txt
 Text file for example `my-knock-rules-1_table.txt`
 ```
 I 876 2 1
