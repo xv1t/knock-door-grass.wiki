@@ -2,12 +2,16 @@
 
 ```bat
 @echo off
+rem ##
+rem ## version 2020-05-06
+rem ##
+
 SetLocal EnableDelayedExpansion
 rem SET CONF_NAME=%~n0
 SET CONF_NAME=%1
 
 IF "%CONF_NAME%" == "" (
-  echo Configuration argument is not set
+  echo Configuration argument is not set!
   pause
   exit /b
 )
@@ -18,13 +22,13 @@ SET TARGET_HOST=127.0.0.1
 SET /a DIFF=28
 
 IF NOT EXIST %PORTS_FILE% (
-  echo Table file not exists
+  echo Table file "%CONF_NAME%_table.txt" not exists!
   pause;
   exit /b
 )
 
 IF NOT EXIST %TARGET_FILE% (
-  echo Target file not exists
+  echo Target file "%CONF_NAME%_target.txt" not exists!
   pause;
   exit /b
 )
@@ -35,17 +39,19 @@ for /F "tokens=1" %%h in (%TARGET_FILE%) do (
 	SET TARGET_HOST=%%h
 )
 
-SET TITLE_STR=Starting
+SET TITLE_STR=%~n0: 
 title %TITLE_STR%
 
 for /F "tokens=*" %%x in (%PORTS_FILE%) do (
-	SET TITLE_STR=!TITLE_STR! .
+	SET TITLE_STR=!TITLE_STR! ..
+	CLS
+	echo !TITLE_STR!
 	for /F "tokens=1,2,3,4,5" %%a in ("%%x") do (
 		SET COMMAND=UNKNOWN
 		
 		if  "%%a" == "I" (
 			set /A size=%%b-%DIFF%			
-			ping %TARGET_HOST% -l !size! -n 2 >NUL
+			ping %TARGET_HOST% -l !size! -n %%c -w 1000 >NUL
 			)
 			
 		rem TCP knock
@@ -60,7 +66,7 @@ for /F "tokens=*" %%x in (%PORTS_FILE%) do (
 		title !TITLE_STR!
 		SET SECONDS=%%d
 
-		TIMEOUT /T !SECONDS! /NOBREAK >NUL
+		TIMEOUT /T !SECONDS! /NOBREAK  >NUL
 		
 		rem echo e: %%e
 	)	
